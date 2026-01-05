@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Interactive Fixed Navbar</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        /* RESET */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Inter", system-ui, sans-serif;
+        }
+
+        /* BODY */
+        body {
+            min-height: 200vh;
+            background: #f8f6f2;
+            /* warm off-white */
+            color: #2b2b2b;
+        }
+
+        /* NAVBAR */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            background: #0f172a;
+            /* midnight ink */
+            transition: all 0.35s ease;
+            z-index: 1000;
+        }
+
+        /* SCROLL EFFECT */
+        nav.scrolled {
+            background: #020617;
+            /* deeper navy */
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+        }
+
+        /* LOGO */
+        .logo {
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #facc15;
+            /* champagne gold */
+        }
+
+        /* MENU */
+        ul {
+            list-style: none;
+            display: flex;
+            gap: 40px;
+        }
+
+        /* LINKS */
+        ul li a {
+            text-decoration: none;
+            font-size: 14px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #e5e7eb;
+            position: relative;
+            padding-bottom: 6px;
+            transition: color 0.3s ease;
+        }
+
+        /* UNIQUE HOVER INDICATOR */
+        ul li a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #facc15, #fde68a);
+            transition: width 0.35s ease;
+        }
+
+        /* HOVER */
+        ul li a:hover {
+            color: #facc15;
+        }
+
+        ul li a:hover::after {
+            width: 100%;
+        }
+
+        /* CONTENT */
+        .content {
+            margin-top: 140px;
+            padding: 70px;
+            max-width: 900px;
+        }
+
+        .content h1 {
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .content p {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #444;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav id="navbar">
+        <div class="logo">MyWebsite</div>
+        <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Services</a></li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- CONTENT -->
+    <div class="content">
+        <h1>Scroll Down</h1>
+        <p>
+            This is an example page to demonstrate a fixed navigation menu
+            that changes style when scrolling and highlights menu items
+            when hovered.
+        </p>
+        <p>
+            Keep scrolling to see the navbar background change.
+        </p>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        const navbar = document.getElementById("navbar");
+
+        window.addEventListener("scroll", () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add("scrolled");
+            } else {
+                navbar.classList.remove("scrolled");
+            }
+        });
+    </script>
+
+</body>
+
+</html>
